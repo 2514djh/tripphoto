@@ -10,7 +10,7 @@ import android.widget.LinearLayout
 import android.widget.TextView
 
 /**
- * 参数气泡容器：顶部垂直排列，弹簧缩放弹出，4 秒淡出，最多叠 3 个。
+ * 参数气泡容器：顶部垂直排列，弹簧缩放弹出，4 秒淡出，最多 1 条，避免遮挡画面。
  */
 class BubbleContainer @JvmOverloads constructor(
     context: Context,
@@ -23,7 +23,7 @@ class BubbleContainer @JvmOverloads constructor(
     }
 
     fun showBubble(text: String) {
-        if (childCount >= 3) removeViewAt(0)
+        if (childCount >= 1) removeViewAt(0)
         val density = resources.displayMetrics.density
         val bg = GradientDrawable().apply {
             setColor(Color.parseColor("#B3121814"))
