@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 快门：白色圆钮 + 鼠尾草绿描边 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
+    <solid android:color="#F5F7F2" />
+    <stroke android:width="3dp" android:color="#A8C3A0" />
+</shape>
