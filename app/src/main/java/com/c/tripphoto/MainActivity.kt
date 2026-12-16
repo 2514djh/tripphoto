@@ -303,9 +303,10 @@ class MainActivity : AppCompatActivity() {
                 val vp = (8 * density).toInt()
                 setPadding(hp, vp, hp, vp)
                 background = GradientDrawable().apply {
-                    setColor(if (i == displayIndex) 0xFF2E7D32.toInt() else 0xAA222222.toInt())
-                    cornerRadius = 14f * density
-                    if (i == displayIndex) setStroke((2 * density).toInt(), 0xFFFFFFFF.toInt())
+                    setColor(if (i == displayIndex) 0xFF49634F.toInt() else 0x66121814.toInt())
+                    cornerRadius = 999f * density
+                    setStroke((1 * density).toInt(),
+                        if (i == displayIndex) 0xFFFFFFFF.toInt() else 0x33FFFFFF.toInt())
                 }
                 setOnClickListener { selectPlan(i) }
             }
@@ -577,7 +578,11 @@ class MainActivity : AppCompatActivity() {
                 text = "${fi.name}\n${fi.params}\n${fi.desc}"
                 setTextColor(0xFFFFFFFF.toInt())
                 textSize = 12f
-                setBackgroundColor(0xAA1B7F5A.toInt())
+                background = GradientDrawable().apply {
+                    setColor(0x8C1B2A20.toInt())
+                    cornerRadius = 18f * density
+                    setStroke((1 * density).toInt(), 0x33FFFFFF.toInt())
+                }
                 val p = (10 * density).toInt()
                 setPadding(p, p, p, p)
             }
