@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Liquid Glass 面板：深色半透明 + 高光描边（源自 Codex UI Atlas 01 液态玻璃） -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <corners android:radius="28dp" />
+    <solid android:color="#8C101613" />
+    <stroke android:width="1dp" android:color="#40FFFFFF" />
+</shape>
