@@ -62,14 +62,14 @@ class GuideOverlayView @JvmOverloads constructor(
         strokeWidth = 2f
     }
     private val boxOkPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = Color.parseColor("#4CAF50")
+        color = Color.parseColor("#A8C3A0")
         style = Paint.Style.STROKE
-        strokeWidth = 5f
+        strokeWidth = 3f
     }
     private val boxWarnPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = Color.parseColor("#FFB300")
+        color = Color.parseColor("#B3FFFFFF")
         style = Paint.Style.STROKE
-        strokeWidth = 5f
+        strokeWidth = 3f
     }
     private val ringPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         color = Color.WHITE
@@ -148,7 +148,7 @@ class GuideOverlayView @JvmOverloads constructor(
     private fun drawGuide(c: Canvas, w: Float, h: Float) {
 
         // 三分法网格
-        gridPaint.alpha = (100 * gridAlpha).toInt()
+        gridPaint.alpha = (55 * gridAlpha).toInt()
         c.drawLine(w / 3f, 0f, w / 3f, h, gridPaint)
         c.drawLine(w * 2f / 3f, 0f, w * 2f / 3f, h, gridPaint)
         c.drawLine(0f, h / 3f, w, h / 3f, gridPaint)
@@ -160,15 +160,15 @@ class GuideOverlayView @JvmOverloads constructor(
         val aligned = personDetected && abs(personCenterX - targetCenterX) < 0.08f
         val boxPaint = if (aligned) boxOkPaint else boxWarnPaint
         val b = 4f + breath * 8f
-        c.drawRect(
-            cx - bandW / 2f - b, h * 0.10f - b,
-            cx + bandW / 2f + b, h * 0.94f + b, boxPaint
+        c.drawRoundRect(
+            cx - bandW / 2f - b, h * 0.14f - b,
+            cx + bandW / 2f + b, h * 0.90f + b, 36f, 36f, boxPaint
         )
 
         // 脉冲圆环（建议站位）
         val maxR = w * 0.16f
         val r = 30f + phase * maxR
-        ringPaint.alpha = ((1f - phase) * 170).toInt()
+        ringPaint.alpha = ((1f - phase) * 110).toInt()
         c.drawCircle(cx, h * 0.55f, r, ringPaint)
 
         // 方向雪佛龙
