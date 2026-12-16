@@ -307,10 +307,13 @@ class MainActivity : AppCompatActivity() {
         val nums = listOf("①", "②", "③")
         displayStyles.forEachIndexed { i, s ->
             val tv = TextView(this).apply {
-                text = "${nums.getOrElse(i) { "${i + 1}." }} ${s.name} ${s.zoomLabel}"
+                text = "${s.name} ${s.zoomLabel}"
                 setTextColor(0xFFFFFFFF.toInt())
-                textSize = 13f
-                val hp = (12 * density).toInt()
+                textSize = 12f
+                gravity = android.view.Gravity.CENTER
+                maxLines = 1
+                ellipsize = android.text.TextUtils.TruncateAt.END
+                val hp = (6 * density).toInt()
                 val vp = (8 * density).toInt()
                 setPadding(hp, vp, hp, vp)
                 background = GradientDrawable().apply {
@@ -322,10 +325,9 @@ class MainActivity : AppCompatActivity() {
                 setOnClickListener { selectPlan(i) }
             }
             val lp = LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.WRAP_CONTENT,
-                LinearLayout.LayoutParams.WRAP_CONTENT
+                0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f
             )
-            lp.marginEnd = (8 * density).toInt()
+            if (i < displayStyles.size - 1) lp.marginEnd = (8 * density).toInt()
             planRow.addView(tv, lp)
         }
     }
