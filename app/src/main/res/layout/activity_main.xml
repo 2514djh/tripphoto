@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#000000">
@@ -25,8 +26,11 @@
         android:text="@string/kb_loading"
         android:textColor="#FFFFFF"
         android:textSize="12sp"
-        android:background="#80000000"
-        android:padding="6dp" />
+        android:background="@drawable/glass_pill"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:paddingTop="6dp"
+        android:paddingBottom="6dp" />
 
     <!-- v2：退出引导 ×：右上 -->
     <TextView
@@ -40,7 +44,7 @@
         android:textColor="#FFFFFF"
         android:textSize="18sp"
         android:gravity="center"
-        android:background="#80000000" />
+        android:background="@drawable/glass_pill" />
 
     <!-- 顶部悬浮 coaching 卡片（深色圆角，视频式） -->
     <com.c.tripphoto.ui.BubbleContainer
@@ -75,16 +79,19 @@
             android:layout_height="wrap_content"
             android:orientation="horizontal"
             android:padding="6dp"
-            android:background="#80000000" />
+            android:background="@drawable/glass_pill" />
     </HorizontalScrollView>
 
     <LinearLayout
         android:id="@+id/guidePanel"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@drawable/scrim"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="12dp"
+        android:layout_marginBottom="12dp"
+        android:background="@drawable/glass_panel"
         android:orientation="vertical"
-        android:padding="12dp">
+        android:padding="16dp">
 
         <!-- v2：方案胶片条 ①②③ -->
         <HorizontalScrollView
@@ -116,8 +123,8 @@
                 android:textColor="#FFFFFF"
                 android:textSize="15sp"
                 android:textStyle="bold"
-                android:background="#CC37474F"
-                android:padding="10dp" />
+                android:background="@drawable/glass_panel"
+                android:padding="12dp" />
 
             <TextView
                 android:id="@+id/diagSecondary"
@@ -171,6 +178,9 @@
                 android:id="@+id/btnNext"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:background="@drawable/glass_pill"
+                app:backgroundTint="@null"
+                android:textColor="#FFFFFF"
                 android:text="@string/change_plan" />
 
             <!-- v2：滤镜 chip（左下小标签，显示当前滤镜名） -->
@@ -182,7 +192,7 @@
                 android:text="@string/filters"
                 android:textColor="#FFFFFF"
                 android:textSize="13sp"
-                android:background="#AA1B7F5A"
+                android:background="@drawable/glass_pill"
                 android:paddingStart="12dp"
                 android:paddingEnd="12dp"
                 android:paddingTop="8dp"
@@ -202,6 +212,9 @@
                     android:id="@+id/evMinus"
                     android:layout_width="40dp"
                     android:layout_height="40dp"
+                    android:background="@drawable/glass_pill"
+                    app:backgroundTint="@null"
+                    android:textColor="#FFFFFF"
                     android:text="−"
                     android:textSize="16sp"
                     android:minWidth="0dp"
@@ -221,6 +234,9 @@
                     android:id="@+id/evPlus"
                     android:layout_width="40dp"
                     android:layout_height="40dp"
+                    android:background="@drawable/glass_pill"
+                    app:backgroundTint="@null"
+                    android:textColor="#FFFFFF"
                     android:text="＋"
                     android:textSize="16sp"
                     android:minWidth="0dp"
@@ -234,8 +250,14 @@
 
             <Button
                 android:id="@+id/btnShutter"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_width="72dp"
+                android:layout_height="72dp"
+                android:background="@drawable/shutter_btn"
+                app:backgroundTint="@null"
+                android:textColor="#1A241C"
+                android:textStyle="bold"
+                android:minWidth="0dp"
+                android:minHeight="0dp"
                 android:text="@string/shutter" />
         </LinearLayout>
     </LinearLayout>
