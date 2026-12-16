@@ -26,8 +26,9 @@ class BubbleContainer @JvmOverloads constructor(
         if (childCount >= 3) removeViewAt(0)
         val density = resources.displayMetrics.density
         val bg = GradientDrawable().apply {
-            setColor(Color.parseColor("#CC1A1A1A"))
-            cornerRadius = 20f * density
+            setColor(Color.parseColor("#B3121814"))
+            cornerRadius = 999f * density
+            setStroke((1 * density).toInt(), Color.parseColor("#40FFFFFF"))
         }
         val tv = TextView(context).apply {
             this.text = text
