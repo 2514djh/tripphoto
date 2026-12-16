@@ -1,163 +1,134 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- v3.2 Doka 式布局：黑底 + 圆角取景卡 + 顶部单条指引 + 底部极简控制区 -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#000000">
 
-    <androidx.camera.view.PreviewView
-        android:id="@+id/previewView"
+    <!-- 取景卡：圆角裁切由 MainActivity 设置 outline -->
+    <FrameLayout
+        android:id="@+id/previewCard"
         android:layout_width="match_parent"
-        android:layout_height="match_parent" />
-
-    <com.c.tripphoto.ui.GuideOverlayView
-        android:id="@+id/overlay"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent" />
-
-    <!-- 测距徽章：左上 -->
-    <TextView
-        android:id="@+id/statusText"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="top|start"
+        android:layout_height="match_parent"
         android:layout_marginStart="12dp"
-        android:layout_marginTop="12dp"
-        android:text="@string/kb_loading"
-        android:textColor="#FFFFFF"
-        android:textSize="12sp"
-        android:background="@drawable/glass_pill"
-        android:paddingStart="12dp"
-        android:paddingEnd="12dp"
-        android:paddingTop="6dp"
-        android:paddingBottom="6dp" />
-
-    <!-- v2：退出引导 ×：右上 -->
-    <TextView
-        android:id="@+id/btnExit"
-        android:layout_width="40dp"
-        android:layout_height="40dp"
-        android:layout_gravity="top|end"
         android:layout_marginEnd="12dp"
-        android:layout_marginTop="12dp"
-        android:text="✕"
-        android:textColor="#FFFFFF"
-        android:textSize="18sp"
-        android:gravity="center"
-        android:background="@drawable/glass_pill" />
+        android:layout_marginTop="52dp"
+        android:layout_marginBottom="238dp"
+        android:background="@drawable/glass_panel">
 
-    <!-- 顶部悬浮 coaching 卡片（深色圆角，视频式） -->
-    <com.c.tripphoto.ui.BubbleContainer
-        android:id="@+id/bubbles"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_gravity="top"
-        android:layout_marginTop="60dp"
-        android:paddingStart="24dp"
-        android:paddingEnd="24dp" />
+        <androidx.camera.view.PreviewView
+            android:id="@+id/previewView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
 
-    <!-- v2：底部区：变焦条 + 引导面板 -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_gravity="bottom"
-        android:orientation="vertical"
-        android:gravity="center_horizontal">
+        <com.c.tripphoto.ui.GuideOverlayView
+            android:id="@+id/overlay"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
 
-    <!-- v2：变焦条（相机绑定后动态生成档位） -->
-    <HorizontalScrollView
-        android:id="@+id/zoomScroll"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="8dp"
-        android:scrollbars="none"
-        android:visibility="gone">
-
-        <LinearLayout
-            android:id="@+id/zoomRow"
+        <!-- 测距徽章：卡内左上 -->
+        <TextView
+            android:id="@+id/statusText"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:padding="6dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="12dp"
+            android:layout_marginTop="12dp"
+            android:text="@string/kb_loading"
+            android:textColor="#FFFFFF"
+            android:textSize="11sp"
+            android:background="@drawable/glass_pill"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:paddingTop="5dp"
+            android:paddingBottom="5dp" />
+
+        <!-- 退出/恢复引导：卡内右上 -->
+        <TextView
+            android:id="@+id/btnExit"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_gravity="top|end"
+            android:layout_marginEnd="12dp"
+            android:layout_marginTop="12dp"
+            android:text="✕"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:gravity="center"
             android:background="@drawable/glass_pill" />
-    </HorizontalScrollView>
 
-    <LinearLayout
-        android:id="@+id/guidePanel"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="12dp"
-        android:layout_marginEnd="12dp"
-        android:layout_marginBottom="12dp"
-        android:background="@drawable/glass_panel"
-        android:orientation="vertical"
-        android:padding="16dp">
-
-        <!-- v2：方案胶片条 ①②③ -->
-        <HorizontalScrollView
-            android:id="@+id/planStrip"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:scrollbars="none">
-
-            <LinearLayout
-                android:id="@+id/planRow"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal" />
-        </HorizontalScrollView>
-
-        <!-- v3：诊断指引区（DiagnosisEngine 输出：1 主 + 最多 2 次；主指引可点击执行处方） -->
+        <!-- 主指引：卡内顶部居中单条（Doka 式），次指引在其下小字 -->
         <LinearLayout
             android:id="@+id/diagBox"
-            android:layout_width="match_parent"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
+            android:layout_gravity="top|center_horizontal"
+            android:layout_marginTop="12dp"
+            android:layout_marginStart="64dp"
+            android:layout_marginEnd="64dp"
+            android:gravity="center_horizontal"
             android:orientation="vertical"
             android:visibility="gone">
 
             <TextView
                 android:id="@+id/diagMain"
-                android:layout_width="match_parent"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:maxWidth="300dp"
+                android:gravity="center"
                 android:textColor="#FFFFFF"
-                android:textSize="15sp"
+                android:textSize="14sp"
                 android:textStyle="bold"
                 android:background="@drawable/glass_panel"
-                android:padding="12dp" />
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:paddingTop="10dp"
+                android:paddingBottom="10dp" />
 
             <TextView
                 android:id="@+id/diagSecondary"
-                android:layout_width="match_parent"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:textColor="#CCCCCC"
-                android:textSize="12sp"
-                android:paddingStart="4dp"
+                android:layout_marginTop="6dp"
+                android:gravity="center"
+                android:textColor="#E8E8E8"
+                android:textSize="11sp"
+                android:shadowColor="#000000"
+                android:shadowDx="0"
+                android:shadowDy="1"
+                android:shadowRadius="4"
                 android:visibility="gone" />
         </LinearLayout>
 
-        <TextView
-            android:id="@+id/planDetail"
-            android:layout_width="wrap_content"
+        <!-- 临场气泡：卡内底部居中，最多一条 -->
+        <com.c.tripphoto.ui.BubbleContainer
+            android:id="@+id/bubbles"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:textColor="#DDDDDD"
-            android:textSize="13sp" />
+            android:layout_gravity="bottom"
+            android:layout_marginBottom="14dp"
+            android:paddingStart="24dp"
+            android:paddingEnd="24dp" />
+    </FrameLayout>
 
-        <TextView
-            android:id="@+id/planWhy"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
-            android:textColor="#AAAAAA"
-            android:textSize="13sp" />
+    <!-- 底部控制区：黑底极简 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:orientation="vertical"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="18dp">
 
+        <!-- 滤镜卡片（展开时在方案上方） -->
         <HorizontalScrollView
             android:id="@+id/filterScroll"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
+            android:layout_marginBottom="8dp"
+            android:scrollbars="none"
             android:visibility="gone">
 
             <LinearLayout
@@ -167,99 +138,163 @@
                 android:orientation="horizontal" />
         </HorizontalScrollView>
 
+        <!-- 引导区：方案胶囊 + 一行机位说明（隐藏引导时整块消失，快门不受影响） -->
         <LinearLayout
+            android:id="@+id/guidePanel"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <HorizontalScrollView
+                android:id="@+id/planStrip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:id="@+id/planRow"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal" />
+            </HorizontalScrollView>
+
+            <TextView
+                android:id="@+id/planDetail"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:ellipsize="end"
+                android:gravity="center"
+                android:maxLines="1"
+                android:textColor="#BBBBBB"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/planWhy"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:visibility="gone" />
 
             <Button
                 android:id="@+id/btnNext"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:background="@drawable/glass_pill"
+                android:layout_marginTop="2dp"
+                android:background="@android:color/transparent"
                 app:backgroundTint="@null"
-                android:textColor="#FFFFFF"
-                android:text="@string/change_plan" />
+                android:minWidth="0dp"
+                android:minHeight="0dp"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:paddingTop="4dp"
+                android:paddingBottom="4dp"
+                android:text="换一套 ›"
+                android:textColor="#A8C3A0"
+                android:textSize="13sp" />
+        </LinearLayout>
 
-            <!-- v2：滤镜 chip（左下小标签，显示当前滤镜名） -->
+        <!-- 变焦胶囊 -->
+        <HorizontalScrollView
+            android:id="@+id/zoomScroll"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="6dp"
+            android:scrollbars="none"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:id="@+id/zoomRow"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:padding="4dp"
+                android:background="@drawable/glass_pill" />
+        </HorizontalScrollView>
+
+        <!-- 快门行：左滤镜 / 中快门 / 右 EV，互不重叠 -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="88dp"
+            android:layout_marginTop="6dp">
+
             <TextView
                 android:id="@+id/filterChip"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
+                android:layout_gravity="start|center_vertical"
+                android:maxWidth="118dp"
+                android:ellipsize="end"
+                android:maxLines="1"
                 android:text="@string/filters"
                 android:textColor="#FFFFFF"
-                android:textSize="13sp"
+                android:textSize="12sp"
                 android:background="@drawable/glass_pill"
                 android:paddingStart="12dp"
                 android:paddingEnd="12dp"
                 android:paddingTop="8dp"
                 android:paddingBottom="8dp" />
 
-            <!-- v2：EV 步进器 -->
+            <Button
+                android:id="@+id/btnShutter"
+                android:layout_width="76dp"
+                android:layout_height="76dp"
+                android:layout_gravity="center"
+                android:background="@drawable/shutter_btn"
+                app:backgroundTint="@null"
+                android:minWidth="0dp"
+                android:minHeight="0dp"
+                android:text="@string/shutter"
+                android:textColor="#1A241C"
+                android:textStyle="bold" />
+
             <LinearLayout
                 android:id="@+id/evBox"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:orientation="horizontal"
+                android:layout_gravity="end|center_vertical"
                 android:gravity="center_vertical"
+                android:orientation="horizontal"
                 android:visibility="gone">
 
                 <Button
                     android:id="@+id/evMinus"
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
                     android:background="@drawable/glass_pill"
                     app:backgroundTint="@null"
-                    android:textColor="#FFFFFF"
-                    android:text="−"
-                    android:textSize="16sp"
                     android:minWidth="0dp"
-                    android:minHeight="0dp" />
+                    android:minHeight="0dp"
+                    android:padding="0dp"
+                    android:text="−"
+                    android:textColor="#FFFFFF"
+                    android:textSize="15sp" />
 
                 <TextView
                     android:id="@+id/evValue"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="4dp"
-                    android:layout_marginEnd="4dp"
+                    android:layout_marginStart="3dp"
+                    android:layout_marginEnd="3dp"
                     android:text="EV 0"
                     android:textColor="#FFFFFF"
-                    android:textSize="13sp" />
+                    android:textSize="12sp" />
 
                 <Button
                     android:id="@+id/evPlus"
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
                     android:background="@drawable/glass_pill"
                     app:backgroundTint="@null"
-                    android:textColor="#FFFFFF"
-                    android:text="＋"
-                    android:textSize="16sp"
                     android:minWidth="0dp"
-                    android:minHeight="0dp" />
+                    android:minHeight="0dp"
+                    android:padding="0dp"
+                    android:text="＋"
+                    android:textColor="#FFFFFF"
+                    android:textSize="15sp" />
             </LinearLayout>
-
-            <Space
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1" />
-
-            <Button
-                android:id="@+id/btnShutter"
-                android:layout_width="72dp"
-                android:layout_height="72dp"
-                android:background="@drawable/shutter_btn"
-                app:backgroundTint="@null"
-                android:textColor="#1A241C"
-                android:textStyle="bold"
-                android:minWidth="0dp"
-                android:minHeight="0dp"
-                android:text="@string/shutter" />
-        </LinearLayout>
-    </LinearLayout>
+        </FrameLayout>
     </LinearLayout>
 </FrameLayout>
