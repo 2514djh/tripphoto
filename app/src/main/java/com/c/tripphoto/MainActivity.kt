@@ -130,6 +130,17 @@ class MainActivity : AppCompatActivity() {
         diagMain = findViewById(R.id.diagMain)
         diagSecondary = findViewById(R.id.diagSecondary)
 
+        // v3.2：取景卡圆角裁切（Doka 式 inset 卡片）
+        findViewById<android.view.View>(R.id.previewCard).apply {
+            outlineProvider = object : android.view.ViewOutlineProvider() {
+                override fun getOutline(view: android.view.View, outline: android.graphics.Outline) {
+                    val r = 28f * resources.displayMetrics.density
+                    outline.setRoundRect(0, 0, view.width, view.height, r)
+                }
+            }
+            clipToOutline = true
+        }
+
         tiltMonitor = TiltMonitor(this)
 
         // 后台线程：建库 + 写入知识库 + 加载到内存
