@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="brand">#1B7F5A</color>
+    <color name="ok_green">#4CAF50</color>
+    <color name="warn_amber">#FFB300</color>
+</resources>
