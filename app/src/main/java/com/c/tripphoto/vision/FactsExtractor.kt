@@ -268,7 +268,7 @@ object FactsExtractor {
     }
 
     /** 色度平面多为半分辨率 + 可能隔行（pixelStride=2），按平面自身步长取样 */
-    private fun sampleChroma(plane: ImageProxy.Plane, x: Int, y: Int): Float {
+    private fun sampleChroma(plane: ImageProxy.PlaneProxy, x: Int, y: Int): Float {
         val cx = x / 2
         val cy = y / 2
         val idx = cy * plane.rowStride + cx * plane.pixelStride
