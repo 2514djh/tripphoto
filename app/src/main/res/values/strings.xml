@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">旅拍助手</string>
+    <string name="change_plan">换一套</string>
+    <string name="filters">滤镜</string>
+    <string name="shutter">拍照</string>
+    <string name="need_camera_perm">需要相机权限才能使用，请在设置中开启</string>
+    <string name="saved">已保存到 旅拍助手 相册</string>
+    <string name="save_failed">拍照失败，再试一次</string>
+    <string name="kb_loading">正在准备摄影知识库…</string>
+    <string name="kb_ready">知识库就绪，把她请进画面吧</string>
+    <string name="measuring">测距中…</string>
+    <string name="not_supported">该机型不支持该操作</string>
+    <string name="guide_hidden">引导已隐藏，点右上 ✕ 恢复</string>
+</resources>
